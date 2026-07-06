@@ -40,7 +40,24 @@ Kernel（常载，永远在场）          → KERNEL.md
 
 ## 安装
 
-### Claude Code（本地，全局生效）
+### 方式一：复制粘贴，30 秒（任何 AI 都行，推荐新手）
+
+不用安装任何东西，就是复制一段话：
+
+1. 打开 [`dist/个人偏好粘贴版.txt`](dist/个人偏好粘贴版.txt)，全选复制
+2. 粘贴到你常用 AI 的"个人偏好 / 自定义指令"设置里，保存
+   - **Claude**：Settings → Profile → 个人偏好（账号级生效，网页和手机自动同步）
+   - **ChatGPT**：设置 → 个性化 → 自定义指令
+   - **其他 AI**：在设置里找"个人偏好 / 自定义指令"这类入口
+3. 完成。以后每次对话都会自动按本协议的核心原则检索与回答
+
+> 临时试用：把那段文字直接发给 AI，说"本次对话请遵守这些原则"，也能立即生效（仅当次对话）。
+
+**进阶（Claude Chat 加载领域技能）**：Settings → Capabilities → Skills，上传 `dist/` 里的三个 `.zip`（需 Pro 计划并开启代码执行）。注意：Skill 更新后需重新打包上传，Chat 端不会自动同步本地改动。
+
+### 方式二：Claude Code / 编程 agent（开发者，本地全局生效）
+
+把本仓库链接直接丢给你的 coding agent（Claude Code、Cursor 等），说一句："把这个项目的 skills 装到我的环境里"，它会自己读 README 完成安装。或手动：
 
 ```bash
 # Kernel 作为全局记忆常载
@@ -51,15 +68,6 @@ cp -r skills/* ~/.claude/skills/
 ```
 
 放好后，所有 Claude Code 会话开机即加载 Kernel；提问命中某领域时自动加载对应 Skill。
-
-### Claude Chat（网页 / 手机，账号级生效）
-
-Chat 不读本地文件，用账号级设置对应两层：
-
-1. **Kernel** → 打开 `dist/个人偏好粘贴版.txt`，把全文粘进 claude.ai → Settings → Profile 的"个人偏好"栏。账号级生效，网页和手机自动同步。
-2. **Skills** → 到 Settings → Capabilities → Skills，上传 `dist/` 里的三个 `.zip`（需 Pro 计划并开启代码执行）。
-
-> 注意：Skill 更新后需重新打包上传，Chat 端不会自动同步本地改动。
 
 ---
 
